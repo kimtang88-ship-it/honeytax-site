@@ -140,3 +140,8 @@ footer b{color:#fff;margin-right:8px}
 }
 @media(min-width:900px) and (max-width:1060px){.top nav{gap:16px;font-size:15px}}
 @media(min-width:900px){html{scroll-padding-top:80px}}
+.way{margin:24px 0 30px;border-top:1px solid var(--line)}
+.way dt{padding-top:16px;font-weight:700}
+.way dd{margin:0;padding:2px 0 16px;border-bottom:1px solid var(--line);color:var(--soft)}
+.way a{color:var(--ink);font-weight:600;white-space:nowrap}
+@media(min-width:600px){.way{display:grid;grid-template-columns:120px 1fr}.way dt,.way dd{padding:16px 0}.way dt{border-bottom:1px solid var(--line)}}
