@@ -1,0 +1,47 @@
+name: 사이트 올리기
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 한국시간 매일 오전 7시 17분, 오후 6시 17분에 블로그 새 글을 확인한다
+    - cron: "17 22 * * *"
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 블로그 최신 글 넣기
+        run: python3 tools/update_blog.py
+      - name: 바뀐 글 저장
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "블로그 최신 글 반영"
+          git push
+      - name: 공개할 파일만 모으기
+        run: |
+          mkdir _site
+          cp -r index.html style.css robots.txt sitemap.xml images _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
