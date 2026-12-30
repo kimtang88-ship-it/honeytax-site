@@ -145,3 +145,14 @@ footer b{color:#fff;margin-right:8px}
 .way dd{margin:0;padding:2px 0 16px;border-bottom:1px solid var(--line);color:var(--soft)}
 .way a{color:var(--ink);font-weight:600;white-space:nowrap}
 @media(min-width:600px){.way{display:grid;grid-template-columns:120px 1fr}.way dt,.way dd{padding:16px 0}.way dt{border-bottom:1px solid var(--line)}}
+
+/* 첫 화면: 아침 사무실 */
+.hero{background:#F3F1EE}
+.hero img{height:74vw;max-height:440px;object-position:88% 50%}
+#work{background:radial-gradient(75% 260px at 72% 0,rgba(246,199,102,.26),rgba(246,199,102,.07) 55%,rgba(246,199,102,0)),#26231F}
+@media(min-width:900px){
+  .hero{position:relative;min-height:700px}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-position:100% 62%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,241,238,.86) 0,rgba(243,241,238,.72) 34%,rgba(243,241,238,0) 62%)}
+  .hero-text{position:relative;z-index:1}
+}
