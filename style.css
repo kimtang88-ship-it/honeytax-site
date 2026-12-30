@@ -146,28 +146,25 @@ footer b{color:#fff;margin-right:8px}
 .way a{color:var(--ink);font-weight:600;white-space:nowrap}
 @media(min-width:600px){.way{display:grid;grid-template-columns:120px 1fr}.way dt,.way dd{padding:16px 0}.way dt{border-bottom:1px solid var(--line)}}
 
-/* 첫 화면: 햇살 드는 아침 사무실 */
-.hero{background:#FBF6EC}
-.hero img{height:80vw;max-height:460px;object-position:90% 50%}
+/* 첫 화면: 한강과 남산이 보이는 아침 사무실 */
+.hero{background:#F3EDE4}
+.hero img{height:88vw;max-height:460px;object-position:92% 50%}
 @media(min-width:900px){
   .hero{position:relative;min-height:700px}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-position:100% 60%}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,249,238,.90) 0,rgba(255,249,238,.74) 34%,rgba(255,249,238,0) 61%)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-position:100% 58%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,241,232,.62) 0,rgba(247,241,232,.50) 42%,rgba(247,241,232,0) 50%)}
   .hero-text{position:relative;z-index:1}
 }
 
-/* 밝은 색감 */
-:root{--bg:#FBF8F2;--line:#E7DDCD}
+/* 차분한 베이지 색감 */
+:root{--bg:#FAF7F2;--line:#E3DACD}
 .top,.greet,#calendar{background:#FFFDF9}
 .hero .sub,.hero .tag{color:#51483F}
-.btn.main{background:#F6B62B;border-color:#F6B62B;color:#2A2016}
-.btn.main:hover{background:#FFC94D;border-color:#FFC94D;color:#2A2016}
-#work{background:radial-gradient(80% 320px at 72% 0,rgba(255,205,110,.42),rgba(255,205,110,0)),#FCF0DA;color:var(--ink)}
-.works,.works li{border-color:#E9D5B2}
+.btn.main:hover{background:#A3600F;border-color:#A3600F}
+#work{background:#F1EAE0;color:var(--ink)}
+.works,.works li{border-color:#DCCFBD}
 .works p{color:#5C5145}
 .read{color:var(--deep)}.read:hover{color:#5F3705}
-tbody td{background:#FBEBCB}
-footer{background:#F5E8D0;color:#5C5145}
+tbody td{background:#F3E9DA}
+footer{background:#E9DFD1;color:#5C5145}
 footer b{color:var(--ink)}
-.dock{background:#F6B62B}
-.dock a{color:#2A2016}
